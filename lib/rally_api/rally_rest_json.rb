@@ -132,18 +132,14 @@ module RallyAPI
       @rally_connection.low_debug = false
     end
 
-    def find_workspace(workspace_name, matcher_ref = 'Name')
-      # use matcher_ref to search for 'Name' or '_ref'
-      sub = self.user["Subscription"].read({:fetch => "Workspaces,Name,State"})
-      workspace = nil
-      sub.Workspaces.each do |ws|
-        #ws.read
-        if (ws[matcher_ref] == workspace_name) && (ws["State"] == "Open")
-          workspace = ws
-          break  #doing a break for performance some customers have 100+ workspaces - no need to do the others
-        end
-      end
-      workspace
+    def find_workspace(workspace_name_or_ref, matcher_ref = 'Name')
+      q = RallyAPI::RallyQuery.new
+      q.type = "workspace"
+      q.fetch = true # not ideal, but needed to be backwards compatible
+      q.query_string = "(State = \"Open\")"
+      q.workspace = { "_ref" => "null" }
+      results = find(q)
+      results.select { |result| result[matcher_ref] == workspace_name_or_ref }.first
     end
 
     def find_project(workspace_object, project_name)
