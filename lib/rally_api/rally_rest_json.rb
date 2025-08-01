@@ -135,11 +135,17 @@ module RallyAPI
     def find_workspace(workspace_name_or_ref, matcher_ref = 'Name')
       q = RallyAPI::RallyQuery.new
       q.type = "workspace"
-      q.fetch = true # not ideal, but needed to be backwards compatible
+      q.fetch = "Name,ObjectID"
       q.query_string = "(State = \"Open\")"
       q.workspace = { "_ref" => "null" }
       results = find(q)
-      results.select { |result| result[matcher_ref] == workspace_name_or_ref }.first
+      match = results.select { |result| result[matcher_ref] == workspace_name_or_ref }.first
+      return nil unless match
+
+      q.query_string = "(ObjectID = \"#{match["ObjectID"]}\")"
+      q.fetch = true # result must be a fully hydrated object
+      results = find(q)
+      results.first
     end
 
     def find_project(workspace_object, project_name)
