@@ -16,11 +16,11 @@ Gem::Specification.new do |s|
 
   s.add_dependency('httpclient', '2.6.0.1')
 
-  s.add_development_dependency('bundler',     '2.2.33')
-  s.add_development_dependency('rake',        '12.3.4')
-  s.add_development_dependency('rspec',       '3.1.0')
-  s.add_development_dependency('simplecov',   '0.9.1')
-  s.add_development_dependency('pry',         '0.10.1')
+  s.add_development_dependency('bundler',     '~> 2.2')
+  s.add_development_dependency('rake',        '~> 13.0')
+  s.add_development_dependency('rspec',       '~> 3.1')
+  s.add_development_dependency('simplecov',   '~> 0.9')
+  s.add_development_dependency('pry',         '~> 0.10')
 
   #s.files         = `git ls-files`.split("\n")
   s.files = %w(README.md LICENSE Gemfile rally_api.gemspec Rakefile) + Dir.glob("{lib}/**/*.rb")
